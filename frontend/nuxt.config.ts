@@ -22,6 +22,13 @@ export default defineNuxtConfig({
     storesDirs: ['./app/stores/**']
   },
 
+  // API base URL: set NUXT_PUBLIC_API_BASE in production env vars
+  runtimeConfig: {
+    public: {
+      apiBase: process.env.NUXT_PUBLIC_API_BASE || 'http://localhost:5000/api'
+    }
+  },
+
   app: {
     pageTransition: { name: 'page', mode: 'out-in' }
   }

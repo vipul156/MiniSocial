@@ -4,8 +4,7 @@ export const useApi = () => {
   const config = useRuntimeConfig();
   const authStore = useAuthStore();
   
-  // Use a hardcoded base URL for now or from runtime config
-  const baseURL = 'http://localhost:5000/api';
+  const baseURL = config.public.apiBase;
 
   const fetcher = $fetch.create({
     baseURL,
